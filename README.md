@@ -44,6 +44,10 @@ Dos gateways (**SG1** Matriz y **SG2** Sucursal), una **DMZ** en la Matriz y un 
 
 Sistema de los gateways y del servidor: Ubuntu Server con Netplan, strongSwan 5.9.13 (backend clásico `ipsec.conf`).
 
+## Decisión de diseño: WAN por DHCP
+
+Los dos gateways toman la IP de la WAN por DHCP y SG2 encuentra a SG1 por nombre (`sg1.local`, mDNS). Es una **decisión de laboratorio**: el equipo se conecta a redes distintas (casa, escuela, hotspot) y así no hay que editar Netplan en cada cambio. En **producción** el gateway que recibe conexiones llevaría **IP pública fija** (o reserva DHCP) o un **nombre DNS/DDNS** real, no mDNS. Detalles en `docs/wan-dhcp.md`.
+
 ## Estructura del repositorio
 
 ```
