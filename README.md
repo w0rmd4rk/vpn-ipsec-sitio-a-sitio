@@ -6,29 +6,27 @@ Laboratorio en VirtualBox que conecta dos sedes, **Matriz** y **Sucursal**, con 
 
 ## Topología
 
+Dos gateways (**SG1** Matriz y **SG2** Sucursal), una **DMZ** en la Matriz y un cliente **Windows 7** en cada LAN.
+
 ```
-         Win7 Matriz          Servidor Web (Apache)
-         10.10.20.1           10.10.10.1
-              │                    │
-       LAN_MATRIZ            DMZ_MATRIZ
-              │ enp0s8             │ enp0s9
-              │ 10.10.20.254       │ 10.10.10.254
-         ┌────┴────────────────────┴────┐
-         │          SG1 (Matriz)        │  ← auto=add (espera)
-         └──────────────┬───────────────┘
-                        │ enp0s3 · puente · 192.168.100.20 (fija)
-                        │
-              ══════ túnel IPsec (ESP, AES-256) ══════
-                        │
-                        │ enp0s3 · puente · DHCP (ej. 192.168.100.114)
-         ┌──────────────┴───────────────┐
-         │         SG2 (Sucursal)       │  ← auto=start (inicia)
-         └──────────────┬───────────────┘
-                        │ enp0s8 · 10.20.10.254
-                  LAN_SUCURSAL
-                        │
-                 Win7 Sucursal
-                  10.20.10.1
+ ┌──────────────── MATRIZ ────────────────┐                ┌──────── SUCURSAL ────────┐
+ │                                        │                │                          │
+ │  ┌─ DMZ_MATRIZ 10.10.10.0/24 ─┐        │                │                          │
+ │  │  Servidor Web (Apache)     │        │                │                          │
+ │  │  10.10.10.1                │        │                │                          │
+ │  └────────────┬───────────────┘        │                │                          │
+ │               │ enp0s9 .254            │                │                          │
+ │        ┌──────┴───────┐                │                │       ┌──────────────┐   │
+ │        │     SG1      │ enp0s3         │ ══ túnel IPsec ══ enp0s3 │     SG2      │   │
+ │        │   (Matriz)   │ 192.168.100.20 │   IKEv2 · ESP  │ DHCP  │  (Sucursal)  │   │
+ │        └──────┬───────┘                │   AES-256      │       └──────┬───────┘   │
+ │               │ enp0s8 .254            │                │              │ enp0s8 .254│
+ │  ┌─ LAN_MATRIZ 10.10.20.0/24 ─┐        │                │ ┌─ LAN_SUCURSAL ───────┐ │
+ │  │  Win7 Matriz  10.10.20.1   │        │                │ │ 10.20.10.0/24        │ │
+ │  └────────────────────────────┘        │                │ │ Win7 Sucursal        │ │
+ │                                        │                │ │ 10.20.10.1           │ │
+ └────────────────────────────────────────┘                │ └──────────────────────┘ │
+                                                           └──────────────────────────┘
 ```
 
 ## Direccionamiento
@@ -55,6 +53,7 @@ server-web/   netplan del servidor de la DMZ
 docs/
   certificados.md   creación de la CA y de los certificados de SG1/SG2
   verificacion.md   comandos de prueba y resultados obtenidos
+  windows7.md       IP estática y reglas de los dos clientes Win7
 ```
 
 ## Qué hace cada componente
