@@ -18,7 +18,7 @@ Dos gateways (**SG1** Matriz y **SG2** Sucursal), una **DMZ** en la Matriz y un 
  │               │ enp0s9 .254            │                │                          │
  │        ┌──────┴───────┐                │                │       ┌──────────────┐   │
  │        │     SG1      │ enp0s3         │ ══ túnel IPsec ══ enp0s3 │     SG2      │   │
- │        │   (Matriz)   │ 192.168.100.20 │   IKEv2 · ESP  │ DHCP  │  (Sucursal)  │   │
+ │        │   (Matriz)   │ DHCP           │   IKEv2 · ESP  │ DHCP  │  (Sucursal)  │   │
  │        └──────┬───────┘                │   AES-256      │       └──────┬───────┘   │
  │               │ enp0s8 .254            │                │              │ enp0s8 .254│
  │  ┌─ LAN_MATRIZ 10.10.20.0/24 ─┐        │                │ ┌─ LAN_SUCURSAL ───────┐ │
@@ -33,7 +33,7 @@ Dos gateways (**SG1** Matriz y **SG2** Sucursal), una **DMZ** en la Matriz y un 
 
 | Equipo | Interfaz | Adaptador VirtualBox | IP | Gateway |
 |---|---|---|---|---|
-| **SG1** | enp0s3 | Puente (WAN) | 192.168.100.20/24 | 192.168.100.1 |
+| **SG1** | enp0s3 | Puente (WAN) | DHCP | del DHCP |
 | | enp0s8 | Red interna `LAN_MATRIZ` | 10.10.20.254/24 | — |
 | | enp0s9 | Red interna `DMZ_MATRIZ` | 10.10.10.254/24 | — |
 | **SG2** | enp0s3 | Puente (WAN) | DHCP | del DHCP |
@@ -53,6 +53,7 @@ server-web/   netplan del servidor de la DMZ
 docs/
   certificados.md   creación de la CA y de los certificados de SG1/SG2
   verificacion.md   comandos de prueba y resultados obtenidos
+  wan-dhcp.md       WAN por DHCP en los dos SG y cómo se encuentran
   windows7.md       IP estática y reglas de los dos clientes Win7
 ```
 
@@ -60,7 +61,7 @@ docs/
 
 | Componente | Función |
 |---|---|
-| **Netplan** | IP fija en la WAN de SG1 (SG2 necesita saber a dónde conectarse); DHCP en la WAN de SG2; IPs fijas en LAN y DMZ. |
+| **Netplan** | DHCP en la WAN de **ambos** gateways (SG2 encuentra a SG1 por el nombre `sg1.local`, ver `docs/wan-dhcp.md`); IPs fijas en LAN y DMZ. |
 | **IP forwarding** | `net.ipv4.ip_forward=1` para que los SG enruten entre interfaces. |
 | **strongSwan** | Túnel IKEv2 que protege `10.10.10.0/24, 10.10.20.0/24 ⇄ 10.20.10.0/24`. SG1 espera (`auto=add`, `right=%any`) y SG2 inicia (`auto=start`), así SG2 puede cambiar de IP sin tocar SG1. DPD cada 30 s reinicia el túnel si se cae. |
 | **nftables** | Política `drop` en `input` y `forward`. Permite IKE (UDP 500/4500), ESP, ICMP y el tráfico entre sedes. NAT `masquerade` hacia Internet, **excepto** el tráfico hacia la otra sede, que tiene que conservar sus IPs para coincidir con la política IPsec. |

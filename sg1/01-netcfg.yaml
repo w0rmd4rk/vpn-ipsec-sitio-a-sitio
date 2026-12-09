@@ -3,15 +3,9 @@ network:
   version: 2
   renderer: networkd
   ethernets:
-    # WAN — Adaptador puente al router (IP fija para que SG2 sepa a dónde conectarse)
+    # WAN — Adaptador puente al router (IP por DHCP; SG2 lo encuentra por el nombre sg1.local)
     enp0s3:
-      addresses:
-        - 192.168.100.20/24
-      routes:
-        - to: default
-          via: 192.168.100.1
-      nameservers:
-        addresses: [8.8.8.8, 8.8.4.4]
+      dhcp4: true
     # LAN Matriz — Red interna LAN_MATRIZ
     enp0s8:
       addresses:
