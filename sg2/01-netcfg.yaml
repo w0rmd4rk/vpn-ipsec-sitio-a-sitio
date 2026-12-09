@@ -1,0 +1,11 @@
+# /etc/netplan/01-netcfg.yaml — SG2 (Gateway Sucursal)
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    # WAN — Adaptador puente al router (IP por DHCP)
+    enp0s3:
+      dhcp4: true
+    # LAN Sucursal — Red interna LAN_SUCURSAL
+    enp0s8:
+      addresses: [10.20.10.254/24]

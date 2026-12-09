@@ -1,0 +1,6 @@
+# Nunca subir llaves privadas ni secretos
+*.key
+*-key.pem
+*key*.pem
+ipsec.secrets
+private/

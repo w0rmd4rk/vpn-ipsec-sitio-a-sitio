@@ -1,0 +1,15 @@
+# /etc/netplan/01-netcfg.yaml — Servidor web (DMZ)
+# La ruta por defecto hacia SG1 ya cubre la LAN Matriz y la Sucursal:
+# no hacen falta rutas extra hacia 10.10.20.0/24 ni 10.20.10.0/24.
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:
+      addresses:
+        - 10.10.10.1/24
+      routes:
+        - to: default
+          via: 10.10.10.254
+      nameservers:
+        addresses: [8.8.8.8, 8.8.4.4]
