@@ -4,6 +4,8 @@ Laboratorio en VirtualBox que conecta dos sedes, **Matriz** y **Sucursal**, con 
 
 > Proyecto de la carrera de Ingeniería en TIC (especialidad Ciberseguridad), Instituto Tecnológico de Morelia.
 
+> **Este repo tiene dos laboratorios:** el de aquí (Ubuntu, `ipsec.conf` y certificados) y el de la topología del profesor (Debian 13, `swanctl.conf` y PSK) en [`lab-debian13-swanctl/`](lab-debian13-swanctl/).
+
 ## Topología
 
 Dos gateways (**SG1** Matriz y **SG2** Sucursal), una **DMZ** en la Matriz y un cliente **Windows 7** en cada LAN.

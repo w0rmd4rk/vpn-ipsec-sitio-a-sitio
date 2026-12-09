@@ -1,0 +1,30 @@
+# /etc/swanctl/swanctl.conf — SG1. Copiar sin ".example" y poner la clave real.
+connections {
+    sg1-to-sg2 {
+        version = 2
+        remote_addrs = 10.28.201.51          # IP WAN de SG2 (cambia con la red)
+        local  { auth = psk
+                 id = sg1 }
+        remote { auth = psk
+                 id = sg2 }
+        children {
+            int-to-int {
+                local_ts  = 10.2.1.0/24      # LAN SG1
+                remote_ts = 10.10.1.0/24     # LAN SG2
+                start_action = trap
+            }
+            int-to-dmz {
+                local_ts  = 10.1.1.0/24      # DMZ SG1
+                remote_ts = 10.10.1.0/24     # LAN SG2
+                start_action = trap
+            }
+        }
+    }
+}
+secrets {
+    ike-sg1-sg2 {
+        id-1 = sg1
+        id-2 = sg2
+        secret = "PON_AQUI_LA_MISMA_CLAVE"   # openssl rand -base64 24
+    }
+}

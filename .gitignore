@@ -4,3 +4,6 @@
 *key*.pem
 ipsec.secrets
 private/
+
+# Laboratorio 2 (swanctl): config real con la clave
+lab-debian13-swanctl/sg*/swanctl.conf

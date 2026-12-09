@@ -1,0 +1,5 @@
+# Añadir al final de /etc/network/interfaces en SG2 (enp0s3 no se toca: DHCP de la red)
+auto enp0s8
+iface enp0s8 inet static
+    address 10.10.1.254
+    netmask 255.255.255.0
