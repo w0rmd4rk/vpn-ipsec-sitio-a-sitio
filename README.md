@@ -136,7 +136,7 @@ Comandos y salidas completas: [docs/verificacion.md](docs/verificacion.md).
 
 ## Limitaciones y trabajo futuro
 
-- Se usa el backend clásico `ipsec.conf`/`stroke`, que está en desuso. El siguiente paso es migrar a `swanctl.conf` (VICI).
-- La WAN de SG1 tiene IP fija en el rango del router: si cambia la red física (casa, escuela, hotspot), hay que actualizar la IP de SG1 y el `right=` de SG2.
+- Este laboratorio usa el método clásico (`ipsec.conf` con `starter`/`stroke`), que strongSwan ya considera heredado. strongSwan recomienda `swanctl.conf` (VICI), que se trabajó aparte en la versión del laboratorio con Debian 13 y PSK.
+- La WAN de ambos SG es por DHCP y SG2 encuentra a SG1 por `sg1.local` (mDNS). Si la red bloquea mDNS, hay que poner a mano la IP de SG1 en el `right=` de SG2 (ver `docs/wan-dhcp.md`).
 - HTTP sin TLS en el servidor web: se puede agregar HTTPS (443) con un certificado.
 - Las redes Wi-Fi con aislamiento de clientes impiden que los dos gateways en modo puente se vean entre sí.
